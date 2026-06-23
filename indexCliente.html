@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetín - Cliente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Realizar Pedido</h2>
+        <div class="mb-3"><label>Cédula</label><input type="number" id="pedido_inCedula" class="form-control" placeholder="Ej:12345678" min="0"></div>
+        <div class="mb-3"><label>Nombre del Cliente</label><input type="text" id="pedido_inNombreCliente" class="form-control" placeholder="Ej:Juan Pérez"></div>
+        <div class="mb-3"><label>Tipo de Pago</label>
+            <select id="pedido_inTipoPago" class="form-select">
+                <option value="EfectivoDolares">Efectivo dolares</option>
+                <option value="EfectivoBs">Efectivo Bs</option>
+                <option value="PagoMovil">Pago Movil</option>
+                <option value="Tarjeta">Tarjeta</option>
+            </select>
+        </div>
+        <div class="mb-3" id="pedido_inDatosPagomovil" style="display:none">
+            <div class="mb-3"><label>Teléfono</label><input type="tel" id="pedido_inTelefono" class="form-control" placeholder="Ej:04141234567"></div>
+            <div class="mb-3"><label>Banco</label><input type="text" id="pedido_inBanco" class="form-control" placeholder="Ej:BancoX"></div>
+        </div>
+        <div class="mb-3"id="pedido_inDatosTarjeta" style="display:none">
+            <div class="mb-3"><label>Referencia</label><input type="text" id="pedido_inReferencia" class="form-control" placeholder="Ej:1234-5678-9012-3456"></div>
+        </div>
+        <div class="mb-3"><label>Producto</label><select id="pedido_selProducto" class="form-select"></select></div>
+        <div class="mb-2">Popularidad: <span id="pedido_lblPorcentaje">0.00%</span></div>
+        <div class="mb-3"><label>Cantidad</label><input type="number" id="pedido_inCantidad" class="form-control" value="1" min="1" placeholder="Ej:2"></div>
+        <button id="pedido_btnAgregarProducto" class="btn btn-secondary">Agregar Producto</button>
+        
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr><th>Producto</th><th>Cantidad</th><th>Precio Unitario</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody id="pedido_tblProductos"></tbody>
+        </table>
+        <div class="mt-3">Total a pagar: <span id="pedido_lblTotal">0.00</span></div>
+        <button id="pedido_btnGuardar" class="btn btn-success mt-2">Guardar Pedido</button>
+    </div>
+    <script type="module">
+        import Cl_vPedido from "./dist/views/Cl_vPedido.js";
+        import Cl_cPedido from "./dist/controllers/Cl_cPedido.js";
+        new Cl_cPedido(new Cl_vPedido());
+    </script>
+</body>
+</html>
